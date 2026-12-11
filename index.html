@@ -344,6 +344,25 @@ body[data-tab-active="tests"] .app > .care-note,
 body[data-tab-active="tests"] .app > .bottomnote{display:none!important}
 .beck-tests-panel h2{margin-top:0}
 .beck-tests-panel #beckResultsList .beck-result-item:last-child{border-bottom:0;padding-bottom:0}
+
+/* Более заметное различие открытых и закрытых печенек */
+.fortune-cookie-card.opened{
+  background:linear-gradient(155deg,#fff3c4,#f5d58a) !important;
+  border:2px solid #d6a43f !important;
+  box-shadow:0 10px 24px rgba(166,112,28,.24),inset 0 0 0 1px rgba(255,255,255,.75) !important;
+  color:#385d4f !important;
+}
+.fortune-cookie-card.opened .cookie-svg{
+  opacity:1 !important;
+  filter:brightness(1.22) saturate(1.35) drop-shadow(0 7px 7px rgba(126,82,22,.28));
+  transform:rotate(-5deg) scale(1.09);
+}
+.fortune-cookie-card.opened strong{color:#285c4d !important}
+.fortune-cookie-card.opened .cookie-state{color:#24796b !important}
+.fortune-cookie-card:not(.opened){
+  filter:saturate(.68) brightness(.94);
+}
+
 </style>
 
 <meta name="theme-color" content="#b9e5f5">
