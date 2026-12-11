@@ -337,6 +337,13 @@ body[data-tab-active="history"] .app > .hero, body[data-tab-active="history"] .a
 
 .beck-dialog{max-width:680px;max-height:88vh;overflow:auto;text-align:left}.beck-dialog h2{text-align:left}.beck-dialog #beckOptions{display:grid;gap:8px;margin:14px 0}.beck-option{display:block;width:100%;text-align:left;background:#f4f5f1;border:1px solid var(--line);padding:12px 14px;border-radius:12px;color:var(--ink);line-height:1.45}.beck-option.chosen{border:2px solid var(--accent);background:#eaf3ee}.beck-option b{display:inline-block;min-width:22px;color:var(--accent)}#beckResult .score{font-size:32px;font-weight:700;margin:10px 0}.beck-result-item{padding:14px 0;border-bottom:1px solid var(--line)}
   .beck-manual-wrap{margin:0 0 14px}.beck-manual-wrap .primary{width:100%}
+body[data-tab-active="tests"] .beck-manual-wrap,
+body[data-tab-active="tests"] .app > .hero,
+body[data-tab-active="tests"] .app > .mood-entry-panel,
+body[data-tab-active="tests"] .app > .care-note,
+body[data-tab-active="tests"] .app > .bottomnote{display:none!important}
+.beck-tests-panel h2{margin-top:0}
+.beck-tests-panel #beckResultsList .beck-result-item:last-child{border-bottom:0;padding-bottom:0}
 </style>
 
 <meta name="theme-color" content="#b9e5f5">
@@ -448,7 +455,13 @@ body[data-tab-active="history"] .app > .hero, body[data-tab-active="history"] .a
         <div id="historyList"><div class="empty">Пока нет записей. Добавьте первую отметку в разделе «Настроение».</div></div>
       </div>
     </section>
-    <section class="tabpane" id="tests"><div id="beckResultsList"></div></section>
+    <section class="tabpane" id="tests">
+      <div class="panel beck-tests-panel">
+        <h2>Результаты тестов Бека</h2>
+        <p class="muted">Здесь сохраняются результаты всех пройденных тестов с датой прохождения.</p>
+        <div id="beckResultsList"></div>
+      </div>
+    </section>
     <section class="tabpane" id="therapy">
       <div class="panel">
         <h2>Коллекция печенек с предсказаниями</h2>
