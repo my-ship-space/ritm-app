@@ -604,7 +604,7 @@ const beckQuestions=[
 ['Усталость или утомление',['Я не более уставший(ая) или утомлённый(ая), чем обычно.','Я устаю или утомляюсь легче, чем обычно.','Я слишком устал(а) и утомлён(а), чтобы делать многое из привычных для себя вещей.','Я слишком устал(а) и утомлён(а), чтобы делать большинство привычных дел.']],
 ['Потеря сексуального влечения',['Я не заметил(а) никаких изменений в своём интересе к сексу.','Секс интересует меня меньше, чем раньше.','Сейчас секс интересует меня гораздо меньше.','Я полностью потерял(а) интерес к сексу.']]
 ];
-let beckIndex=0,beckAnswers=[];let beckDismissed=false;
+let beckIndex=0,beckAnswers=[];
 function getNegativeStreak(){const days=new Map();entries.forEach(e=>{const d=new Date(e.time);const key=`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;days.set(key,Math.min(days.has(key)?days.get(key):5,e.mood))});let n=0;const d=new Date();d.setHours(0,0,0,0);for(let i=0;i<14;i++){const key=`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;if(!days.has(key)||days.get(key)>2)break;n++;d.setDate(d.getDate()-1)}return n}
 function saveBeckResults(){localStorage.setItem(BECK_STORE,JSON.stringify(beckResults))}
 function renderBeckResults(){const el=$('#beckResultsList');if(!el)return;if(!beckResults.length){el.innerHTML='<p class="empty">Пока нет пройденных тестов.</p>';return}el.innerHTML=beckResults.slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).map(r=>`<div class="beck-result-item"><div class="sectionhead"><strong>${new Date(r.date).toLocaleString('ru-RU')}</strong><span class="tag">${r.score} балл.</span></div><div><strong>${escapeHtml(r.level)}</strong></div><p class="small muted">Результат скрининга. Не является диагнозом.</p></div>`).join('')}
