@@ -373,7 +373,6 @@ body[data-tab-active="tests"] .app > .bottomnote{display:none!important}
     <button class="tab active" data-tab="tracker">Настроение</button>
     <button class="tab" data-tab="history">История</button>
     <button class="tab" data-tab="therapy">Терапия</button>
-    <button class="tab" data-tab="tests" id="testsTab" hidden>Тесты</button>
   </nav>
   <section class="panel hero">
     <h1>Замечать своё состояние — уже забота о себе.</h1>
@@ -454,11 +453,8 @@ body[data-tab-active="tests"] .app > .bottomnote{display:none!important}
         <p class="muted small">Комментарии остаются частью личного дневника.</p>
         <div id="historyList"><div class="empty">Пока нет записей. Добавьте первую отметку в разделе «Настроение».</div></div>
       </div>
-    </section>
-    <section class="tabpane" id="tests">
       <div class="panel beck-tests-panel">
         <h2>Результаты тестов Бека</h2>
-        <p class="muted">Здесь сохраняются результаты всех пройденных тестов с датой прохождения.</p>
         <div id="beckResultsList"></div>
       </div>
     </section>
@@ -621,7 +617,7 @@ let beckIndex=0,beckAnswers=[];
 function getNegativeStreak(){const days=new Map();entries.forEach(e=>{const d=new Date(e.time);const key=`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;days.set(key,Math.min(days.has(key)?days.get(key):5,e.mood))});let n=0;const d=new Date();d.setHours(0,0,0,0);for(let i=0;i<14;i++){const key=`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;if(!days.has(key)||days.get(key)>2)break;n++;d.setDate(d.getDate()-1)}return n}
 function saveBeckResults(){localStorage.setItem(BECK_STORE,JSON.stringify(beckResults))}
 function renderBeckResults(){const el=$('#beckResultsList');if(!el)return;if(!beckResults.length){el.innerHTML='<p class="empty">Пока нет пройденных тестов.</p>';return}el.innerHTML=beckResults.slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).map(r=>`<div class="beck-result-item"><div class="sectionhead"><strong>${new Date(r.date).toLocaleString('ru-RU')}</strong><span class="tag">${r.score} балл.</span></div><div><strong>${escapeHtml(r.level)}</strong></div><p class="small muted">Результат скрининга. Не является диагнозом.</p></div>`).join('')}
-function updateTestsTab(){const tab=$('#testsTab');tab.hidden=beckResults.length===0;renderBeckResults()}
+function updateTestsTab(){renderBeckResults()}
 function openBeckModal(){if(beckResults.some(r=>r.streakKey===getNegativeStreakKey()))return;$('#beckModal').hidden=false;$('#beckIntro').hidden=false;$('#beckTestArea').hidden=true;$('#beckResult').hidden=true}
 function getNegativeStreakKey(){const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`}
 function startBeck(){beckIndex=0;beckAnswers=[];$('#beckIntro').hidden=true;$('#beckResult').hidden=true;$('#beckTestArea').hidden=false;renderBeckQuestion()}
